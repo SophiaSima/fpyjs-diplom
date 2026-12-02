@@ -4,13 +4,20 @@
 class App {
   /**
    * С вызова этого метода начинается работа всего приложения
-   * Он производит перваоначальную настройку блоков поиска и просмотра изображений,
+   * Он производит первоначальную настройку блоков поиска и просмотра изображений,
    * а так же всплывающих окон.
    * */
   static init() {
-    this.searchBlock = new SearchBlock(document.getElementsByClassName('search-block')[0]);
-    this.imageViewer = new ImageViewer(document.getElementsByClassName('images-wrapper')[0]);
+    this.searchBlock = new SearchBlock(
+      document.getElementsByClassName("search-block")[0],
+    );
+    this.imageViewer = new ImageViewer(
+      document.getElementsByClassName("images-wrapper")[0],
+    );
     this.initModals();
+
+    // При старте запрашиваем и проверяем токен Яндекс.Диска
+    Yandex.getToken();
   }
 
   /**
@@ -18,12 +25,16 @@ class App {
    * */
   static initModals() {
     this.modals = {
-      fileUploader: new FileUploaderModal($('.ui.modal.file-uploader-modal').modal({closable: false})),
-      filePreviewer: new PreviewModal($('.ui.modal.uploaded-previewer-modal').modal({closable: false})),
-    }
+      fileUploader: new FileUploaderModal(
+        $(".ui.modal.file-uploader-modal").modal({ closable: false }),
+      ),
+      filePreviewer: new PreviewModal(
+        $(".ui.modal.uploaded-previewer-modal").modal({ closable: false }),
+      ),
+    };
   }
 
-   /**
+  /**
    * Возвращает всплывающее окно
    * Обращается к объекту App.modals и извлекает
    * из него свойство modalName:
